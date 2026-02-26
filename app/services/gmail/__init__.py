@@ -67,6 +67,15 @@ from app.services.gmail.important import (
     mark_important_background,
     get_important_status,
 )
+from app.services.gmail.export import (
+    export_metadata_background,
+    get_export_status,
+    get_export_data,
+)
+from app.services.gmail.attachments import (
+    save_attachments_background,
+    get_attachment_status,
+)
 
 # Export private helper functions with underscore-prefixed aliases for backward compatibility.
 # These are used by tests that import the original function names from this module.
@@ -120,4 +129,11 @@ __all__ = [
     "scan_emails",
     # Unsubscribe
     "unsubscribe_single",
+    # Export
+    "export_metadata_background",
+    "get_export_status",
+    "get_export_data",
+    # Attachments
+    "save_attachments_background",
+    "get_attachment_status",
 ]

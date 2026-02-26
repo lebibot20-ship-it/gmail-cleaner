@@ -13,6 +13,8 @@ from .schemas import (
     RemoveLabelRequest,
     ArchiveRequest,
     MarkImportantRequest,
+    ExportRequest,
+    SaveAttachmentsRequest,
     StatusResponse,
     AuthStatusResponse,
     ScanStatusResponse,

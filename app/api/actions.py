@@ -21,6 +21,8 @@ from app.models import (
     RemoveLabelRequest,
     ArchiveRequest,
     MarkImportantRequest,
+    ExportRequest,
+    SaveAttachmentsRequest,
 )
 from app.services import (
     scan_emails,
@@ -38,6 +40,9 @@ from app.services import (
     remove_label_from_senders_background,
     archive_emails_background,
     mark_important_background,
+    export_metadata_background,
+    get_export_data,
+    save_attachments_background,
 )
 
 router = APIRouter(prefix="/api", tags=["Actions"])
@@ -246,5 +251,49 @@ async def api_mark_important(
         )
     background_tasks.add_task(
         partial(mark_important_background, request.senders, important=request.important)
+    )
+    return {"status": "started"}
+
+
+# ----- Export & Attachment Endpoints -----
+
+
+@router.post("/export-metadata")
+async def api_export_metadata(
+    request: ExportRequest, background_tasks: BackgroundTasks
+):
+    """Export metadata for all emails (sender, date, subject, size, attachments)."""
+    background_tasks.add_task(export_metadata_background, request.limit, request.query)
+    return {"status": "started"}
+
+
+@router.get("/export-data")
+async def api_get_export_data():
+    """Get exported metadata as JSON."""
+    from fastapi.responses import JSONResponse
+    data = get_export_data()
+    if data is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No export data available. Run /api/export-metadata first.",
+        )
+    return JSONResponse(content={"count": len(data), "emails": data})
+
+
+@router.post("/save-attachments")
+async def api_save_attachments(
+    request: SaveAttachmentsRequest, background_tasks: BackgroundTasks
+):
+    """Download attachments from specified emails, optionally upload to Drive."""
+    if not request.message_ids:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="At least one message_id is required",
+        )
+    background_tasks.add_task(
+        save_attachments_background,
+        request.message_ids,
+        request.to_drive,
+        request.drive_folder_id,
     )
     return {"status": "started"}

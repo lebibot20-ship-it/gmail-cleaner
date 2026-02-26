@@ -47,4 +47,11 @@ from .gmail import (
     # Mark Important
     mark_important_background,
     get_important_status,
+    # Export
+    export_metadata_background,
+    get_export_status,
+    get_export_data,
+    # Attachments
+    save_attachments_background,
+    get_attachment_status,
 )

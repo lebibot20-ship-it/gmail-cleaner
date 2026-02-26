@@ -102,6 +102,31 @@ class AppState:
             "current_sender": 0,
         }
 
+        # Export metadata state
+        self.export_status: dict = {
+            "progress": 0,
+            "processed": 0,
+            "total": 0,
+            "message": "Ready",
+            "done": False,
+            "error": None,
+            "data": None,
+        }
+
+        # Attachment download state
+        self.attachment_status: dict = {
+            "progress": 0,
+            "processed": 0,
+            "total": 0,
+            "saved_count": 0,
+            "message": "Ready",
+            "done": False,
+            "error": None,
+            "errors": 0,
+            "saved_files": None,
+            "drive_result": None,
+        }
+
     def reset_scan(self):
         """Reset scan state."""
         self.scan_results = []
@@ -178,6 +203,33 @@ class AppState:
             "archived_count": 0,
             "total_senders": 0,
             "current_sender": 0,
+        }
+
+    def reset_export(self):
+        """Reset export state."""
+        self.export_status = {
+            "progress": 0,
+            "processed": 0,
+            "total": 0,
+            "message": "Ready",
+            "done": False,
+            "error": None,
+            "data": None,
+        }
+
+    def reset_attachments(self):
+        """Reset attachment state."""
+        self.attachment_status = {
+            "progress": 0,
+            "processed": 0,
+            "total": 0,
+            "saved_count": 0,
+            "message": "Ready",
+            "done": False,
+            "error": None,
+            "errors": 0,
+            "saved_files": None,
+            "drive_result": None,
         }
 
     def reset_important(self):

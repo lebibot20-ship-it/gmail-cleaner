@@ -26,6 +26,8 @@ from app.services import (
     get_label_operation_status,
     get_archive_status,
     get_important_status,
+    get_export_status,
+    get_attachment_status,
 )
 
 router = APIRouter(prefix="/api", tags=["Status"])
@@ -242,4 +244,30 @@ async def api_important_status():
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to get important status",
+        ) from e
+
+
+@router.get("/export-status")
+async def api_export_status():
+    """Get metadata export operation status."""
+    try:
+        return get_export_status()
+    except Exception as e:
+        logger.exception("Error getting export status")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to get export status",
+        ) from e
+
+
+@router.get("/attachment-status")
+async def api_attachment_status():
+    """Get attachment download operation status."""
+    try:
+        return get_attachment_status()
+    except Exception as e:
+        logger.exception("Error getting attachment status")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to get attachment status",
         ) from e

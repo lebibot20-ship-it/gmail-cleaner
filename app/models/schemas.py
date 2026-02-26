@@ -191,6 +191,21 @@ class MarkImportantRequest(BaseModel):
     )
 
 
+class ExportRequest(BaseModel):
+    """Request to export all email metadata."""
+
+    limit: int = Field(default=0, ge=0, description="Max emails (0 = all)")
+    query: str = Field(default="", description="Gmail search query filter")
+
+
+class SaveAttachmentsRequest(BaseModel):
+    """Request to save attachments from specified emails."""
+
+    message_ids: list[str] = Field(default=[], description="List of message IDs")
+    to_drive: bool = Field(default=False, description="Upload to Google Drive")
+    drive_folder_id: str = Field(default="root", description="Drive folder ID")
+
+
 # ----- Response Models -----
 
 
